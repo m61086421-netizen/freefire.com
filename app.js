@@ -125,15 +125,20 @@ function renderBrackets() {
 }
 
 function renderColors() {
-  if (!colorsGrid || typeof FF_COLORS === "undefined") return;
-  colorsGrid.innerHTML = "";
+  if (!colorsGrid) return;
 
+  if (typeof FF_COLORS === "undefined" || !Array.isArray(FF_COLORS)) {
+    colorsGrid.innerHTML = `<p style="color:#f87171">⚠️ لم يتم تحميل ملف colors_ff.js — تأكد من اسمه ورفعه على GitHub.</p>`;
+    return;
+  }
+
+  colorsGrid.innerHTML = "";
   FF_COLORS.forEach(item => {
     const card = document.createElement("div");
     card.className = "color-card";
     card.title = `إضافة ${item.code} ونسخه`;
     card.innerHTML = `
-      <span class="color-swatch" style="background:${item.hex}"></span>
+      <span class="color-swatch" style="background-color:${item.hex};"></span>
       <div class="color-meta">
         <span class="color-code">${item.code}</span>
         <span class="color-name">${item.name}</span>
