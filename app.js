@@ -4,6 +4,7 @@ const charCounter = document.getElementById("charCounter");
 const limitWarning = document.getElementById("limitWarning");
 const decoratedList = document.getElementById("decoratedList");
 const bracketsGrid = document.getElementById("bracketsGrid");
+const colorsGrid = document.getElementById("colorsGrid");
 const categoryTabs = document.getElementById("categoryTabs");
 const symbolsGrid = document.getElementById("symbolsGrid");
 const loadMoreBtn = document.getElementById("loadMoreBtn");
@@ -30,7 +31,6 @@ let historyStack = ["『亗』RØCKS『亗』"];
 let favorites = JSON.parse(localStorage.getItem("ff_favs") || "[]");
 const BATCH_SIZE = 250;
 
-// حساب إجمالي الرموز في الموقع
 const totalCount = Object.values(ALL_CATEGORIES).reduce((acc, arr) => acc + arr.length, 0);
 totalSymbolsCount.textContent = totalCount.toLocaleString();
 
@@ -124,6 +124,32 @@ function renderBrackets() {
   });
 }
 
+function renderColors() {
+  if (!colorsGrid || typeof FF_COLORS === "undefined") return;
+  colorsGrid.innerHTML = "";
+
+  FF_COLORS.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "color-card";
+    card.title = `إضافة ${item.code} ونسخه`;
+    card.innerHTML = `
+      <span class="color-swatch" style="background:${item.hex}"></span>
+      <div class="color-meta">
+        <span class="color-code">${item.code}</span>
+        <span class="color-name">${item.name}</span>
+      </div>
+    `;
+    card.onclick = () => {
+      saveHistory(finalOutput.value);
+      const base = finalOutput.value.trim();
+      finalOutput.value = base ? `${item.code}${base}` : item.code;
+      updateCounter();
+      copyText(finalOutput.value);
+    };
+    colorsGrid.appendChild(card);
+  });
+}
+
 function renderTabs(filterText = "") {
   categoryTabs.innerHTML = "";
   const keys = Object.keys(ALL_CATEGORIES).filter(k =>
@@ -156,7 +182,6 @@ function renderSymbols(reset = false) {
   const query = symbolSearch.value.trim();
   let list = ALL_CATEGORIES[currentCategory] || [];
 
-  // إذا كتب المستخدم رمزاً مباشرة في البحث، نبحث عنه في كل الأقسام
   if (query && !Object.keys(ALL_CATEGORIES).some(k => k.includes(query))) {
     list = Object.values(ALL_CATEGORIES).flat().filter(sym => sym.includes(query));
   }
@@ -205,7 +230,6 @@ function renderFavorites() {
   });
 }
 
-// الأحداث
 nameInput.addEventListener("input", () => {
   finalOutput.value = nameInput.value;
   updateCounter();
@@ -283,8 +307,8 @@ symbolSearch.addEventListener("input", () => {
 
 loadMoreBtn.onclick = () => renderSymbols(false);
 
-// تشغيل أولي
 renderBrackets();
+renderColors();
 renderTabs();
 renderSymbols(true);
 renderDecoratedNames();
