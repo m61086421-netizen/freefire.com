@@ -9,13 +9,12 @@
 <body>
 
   <header class="hero">
-    <div class="badge">تحديث 2026 • يدعم أسماء اللاعبين والكلانات</div>
+    <div class="badge">تحديث 2026 • يدعم أسماء اللاعبين والكلانات والبايو</div>
     <h1>🔥 استوديو زخرفة أسماء فري فاير</h1>
-    <p>أضخم مكتبة رموز وحروف مزخرفة مقبولة داخل اللعبة بدون مربعات أو أخطاء</p>
+    <p>أضخم مكتبة رموز وحروف مزخرفة وأكواد ألوان مقبولة داخل اللعبة بدون مربعات أو أخطاء</p>
   </header>
 
   <main class="container">
-    <!-- الاستوديو الرئيسي -->
     <section class="studio-card">
       <div class="mode-switch">
         <button class="mode-btn active" data-limit="14" id="playerModeBtn">👤 اسم لاعب (14 خانة)</button>
@@ -47,7 +46,6 @@
       </div>
     </section>
 
-    <!-- قسم المفضلة (يظهر عند حفظ أسماء) -->
     <section class="section-box" id="favSection" style="display:none;">
       <div class="section-header">
         <h2>⭐ أسماؤك المحفوظة</h2>
@@ -56,19 +54,24 @@
       <div id="favList" class="decorated-grid"></div>
     </section>
 
-    <!-- الزخرفة التلقائية -->
     <section class="section-box">
       <h2>✨ زخارف جاهزة لاسمك (اضغط للاختيار والنسخ)</h2>
       <div id="decoratedList" class="decorated-grid"></div>
     </section>
 
-    <!-- الأقواس والإطارات -->
     <section class="section-box">
       <h2>⛩️ الأقواس والإطارات (اضغط لتغليف اسمك)</h2>
       <div id="bracketsGrid" class="symbols-grid"></div>
     </section>
 
-    <!-- مكتبة الرموز الشاملة -->
+    <section class="section-box">
+      <div class="library-header">
+        <h2>🎨 أكواد ألوان البايو والكلان (اضغط لإضافة الكود أو نسخه)</h2>
+        <small style="color:#94a3b8">ملاحظة: تعمل في البايو والكلان والشات (لا تعمل غالباً في اسم اللاعب)</small>
+      </div>
+      <div id="colorsGrid" class="colors-grid"></div>
+    </section>
+
     <section class="section-box">
       <div class="library-header">
         <h2>⚔️ مكتبة الرموز الشاملة (<span id="totalSymbolsCount">0</span> رمز)</h2>
@@ -84,6 +87,7 @@
 
   <script src="symbols_part1.js"></script>
   <script src="symbols_part2.js"></script>
+  <script src="colors_ff.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
