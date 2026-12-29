@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استوديو زخرفة أسماء فري فاير | FF Name & Symbols Pro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="hero">
+    <div class="badge">تحديث 2026 • يدعم أسماء اللاعبين والكلانات</div>
+    <h1>🔥 استوديو زخرفة أسماء فري فاير</h1>
+    <p>أضخم مكتبة رموز وحروف مزخرفة مقبولة داخل اللعبة بدون مربعات أو أخطاء</p>
+  </header>
+
+  <main class="container">
+    <!-- الاستوديو الرئيسي -->
+    <section class="studio-card">
+      <div class="mode-switch">
+        <button class="mode-btn active" data-limit="14" id="playerModeBtn">👤 اسم لاعب (14 خانة)</button>
+        <button class="mode-btn" data-limit="20" id="guildModeBtn">🛡️ اسم كلان / بايو (20 خانة)</button>
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="nameInput" placeholder="اكتب اسمك هنا (مثال: RØCKS أو صقر)..." maxlength="30" />
+        <button id="clearBtn" title="مسح النص">✖</button>
+      </div>
+
+      <div class="preview-box">
+        <div class="preview-header">
+          <span>المعاينة النهائية:</span>
+          <span id="charCounter" class="counter ok">0 / 14 خانة</span>
+        </div>
+        <div class="result-row">
+          <input type="text" id="finalOutput" value="『亗』RØCKS『亗』" />
+          <button id="copyMainBtn" class="btn-primary">📋 نسخ</button>
+          <button id="favBtn" class="btn-fav" title="حفظ في المفضلة">⭐</button>
+        </div>
+        <small id="limitWarning" class="warning-text"></small>
+      </div>
+
+      <div class="quick-actions">
+        <button id="randomComboBtn" class="btn-secondary">🎲 عشوائي فخم</button>
+        <button id="addSpaceBtn" class="btn-secondary">␣ مسافة مخفية</button>
+        <button id="undoBtn" class="btn-secondary">↩️ تراجع خطوة</button>
+      </div>
+    </section>
+
+    <!-- قسم المفضلة (يظهر عند حفظ أسماء) -->
+    <section class="section-box" id="favSection" style="display:none;">
+      <div class="section-header">
+        <h2>⭐ أسماؤك المحفوظة</h2>
+        <button id="clearFavBtn" class="text-btn">مسح الكل</button>
+      </div>
+      <div id="favList" class="decorated-grid"></div>
+    </section>
+
+    <!-- الزخرفة التلقائية -->
+    <section class="section-box">
+      <h2>✨ زخارف جاهزة لاسمك (اضغط للاختيار والنسخ)</h2>
+      <div id="decoratedList" class="decorated-grid"></div>
+    </section>
+
+    <!-- الأقواس والإطارات -->
+    <section class="section-box">
+      <h2>⛩️ الأقواس والإطارات (اضغط لتغليف اسمك)</h2>
+      <div id="bracketsGrid" class="symbols-grid"></div>
+    </section>
+
+    <!-- مكتبة الرموز الشاملة -->
+    <section class="section-box">
+      <div class="library-header">
+        <h2>⚔️ مكتبة الرموز الشاملة (<span id="totalSymbolsCount">0</span> رمز)</h2>
+        <input type="text" id="symbolSearch" class="search-box" placeholder="🔍 ابحث برمز أو اسم قسم..." />
+      </div>
+      <div id="categoryTabs" class="tabs"></div>
+      <div id="symbolsGrid" class="symbols-grid"></div>
+      <button id="loadMoreBtn" class="btn-secondary load-more" style="display:none;">تحميل المزيد (+250 رمز)</button>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">تم النسخ بنجاح! ✅</div>
+
+  <script src="symbols_part1.js"></script>
+  <script src="symbols_part2.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
